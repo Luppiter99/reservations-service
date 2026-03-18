@@ -36,7 +36,7 @@ class TestReportsAPI:
         assert data["top_skus"][0]["qty"] == 23
 
     async def test_report_via_csv_path(self, client):
-        """Задание: 'принять CSV-файл или путь к CSV'."""
+        """Отчёт через путь к CSV-файлу на сервере'."""
         with tempfile.NamedTemporaryFile(suffix=".csv", delete=False) as f:
             f.write(SAMPLE_CSV)
             csv_path = f.name

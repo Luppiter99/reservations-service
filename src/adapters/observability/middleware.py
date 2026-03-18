@@ -15,7 +15,7 @@ logger = structlog.get_logger()
 
 def _get_route_template(request: Request) -> str:
     """Получить шаблон роута (например /reservations/{reservation_id}/confirm)
-    вместо реального пути с UUID. Без этого Prometheus умрёт от unbounded cardinality."""
+    вместо реального пути с UUID — защита от unbounded cardinality в Prometheus."""
     route = request.scope.get("route")
     if route and hasattr(route, "path"):
         return route.path

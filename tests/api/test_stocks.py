@@ -33,7 +33,7 @@ class TestStocksAPI:
         assert resp.json() == []
 
     async def test_get_stocks_filter_by_sku(self, client):
-        """Задание требует: GET /stocks с фильтрами по sku, warehouse_id."""
+        """GET /stocks с фильтрацией по sku."""
         # Создаём 2 товара, 1 склад, 2 остатка
         p1 = await client.post("/products", json={"sku": "FILTER-A", "name": "A"})
         p2 = await client.post("/products", json={"sku": "FILTER-B", "name": "B"})

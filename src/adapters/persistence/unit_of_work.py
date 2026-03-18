@@ -1,7 +1,8 @@
 """SQLAlchemy-реализация Unit of Work.
 
-Каждый `async with uow` открывает новую сессию (= транзакцию).
-При выходе без commit — автоматический rollback.
+Каждый `async with uow` создаёт новую сессию.
+Транзакция начинается автоматически при первой DB-операции (autobegin).
+rollback() вызывается ВСЕГДА в __aexit__ — commit() единственный способ зафиксировать данные.
 """
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker

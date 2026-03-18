@@ -28,7 +28,7 @@ async def build_reservation_report(
         path = Path(csv_path).resolve()
         # Нормализация пути. Полная защита от path traversal требует
         # ограничения базовой директории (см. допущения в README)
-        if not path.suffix == ".csv":
+        if path.suffix != ".csv":
             raise HTTPException(status_code=400, detail="Ожидается CSV-файл")
         if not path.is_file():
             raise HTTPException(status_code=404, detail=f"Файл не найден: {csv_path}")
